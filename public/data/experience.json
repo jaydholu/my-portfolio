@@ -1,0 +1,12 @@
+[
+  {
+    "role": "Software Developer Intern",
+    "company": "TatvaSoft",
+    "logo": "/images/companies/tatvasoft.ico",
+    "type": "Internship · Online",
+    "duration": "3rd July 2026 – 17th July 2026",
+    "location": "Remote, India",
+    "description": "Working as a Software Developer Intern at TatvaSoft, gaining hands-on experience in enterprise software development. Building and maintaining full-stack applications using C# .NET, PostgreSQL and Angular, following industry best practices in code quality and software architecture.",
+    "skills": ["C#", ".NET", "PostgreSQL", "SQL", "REST APIs", "Angular"]
+  }
+]
