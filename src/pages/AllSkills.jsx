@@ -1,32 +1,32 @@
-import { useState, useEffect } from 'react'
-import { Search } from 'lucide-react'
-import Footer from '../components/Footer'
+import { useState, useEffect } from 'react';
+import { Search } from 'lucide-react';
+import Footer from '../components/Footer';
 
-const CATEGORY_ORDER = ['AI / ML / DL', 'Backend & Web API', 'Frontend', 'Database', 'Programming Languages', 'Tools']
+const CATEGORY_ORDER = ['AI / ML / DL', 'Backend & Web API', 'Frontend', 'Database', 'Programming Languages', 'Tools'];
 
 export default function AllSkills() {
-  const [skills,  setSkills]  = useState([])
-  const [query,   setQuery]   = useState('')
-  const [hovered, setHovered] = useState(null)
+  const [skills,  setSkills]  = useState([]);
+  const [query,   setQuery]   = useState('');
+  const [hovered, setHovered] = useState(null);
 
   useEffect(() => {
-    fetch('/data/skills.json').then(r => r.json()).then(setSkills).catch(() => {})
-  }, [])
+    fetch('/data/skills.json').then(r => r.json()).then(setSkills).catch(() => {});
+  }, []);
 
   // Group by category
   const grouped = CATEGORY_ORDER.reduce((acc, cat) => {
     const filtered = skills.filter(s => {
-      const matchCat = s.category === cat
+      const matchCat = s.category === cat;
       const matchQ = !query ||
         s.name.toLowerCase().includes(query.toLowerCase()) ||
-        s.description.toLowerCase().includes(query.toLowerCase())
-      return matchCat && matchQ
-    })
-    if (filtered.length > 0) acc[cat] = filtered
-    return acc
-  }, {})
+        s.description.toLowerCase().includes(query.toLowerCase());
+      return matchCat && matchQ;
+    });
+    if (filtered.length > 0) acc[cat] = filtered;
+    return acc;
+  }, {});
 
-  const totalShown = Object.values(grouped).flat().length
+  const totalShown = Object.values(grouped).flat().length;
 
   return (
     <>
@@ -160,5 +160,5 @@ export default function AllSkills() {
         @media (max-width: 580px)  { .skills-page-grid { grid-template-columns: 1fr !important; } }
       `}</style>
     </>
-  )
+  );
 }

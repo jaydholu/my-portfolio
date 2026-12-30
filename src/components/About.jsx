@@ -1,20 +1,20 @@
-import { useInView } from '../hooks/useInView'
+import { useInView } from '../hooks/useInView';
 
 const traits = [
   { label: 'Based in',   value: 'Gujarat, India' },
   { label: 'Focus',      value: 'AI/ML & Backend' },
   { label: 'Education',  value: 'Gujarat Technological University' },
   { label: 'Status',     value: 'Open to opportunities' },
-]
+];
 
 export default function About() {
-  const [ref, inView] = useInView()
+  const [ref, inView] = useInView();
 
   const anim = (delay = 0) => ({
     opacity: inView ? 1 : 0,
     transform: inView ? 'translateY(0)' : 'translateY(32px)',
     transition: `opacity 0.7s ease ${delay}s, transform 0.7s ease ${delay}s`,
-  })
+  });
 
   return (
     <section id="about" style={{ padding: '120px 0', borderTop: '1px solid var(--border)' }}>
@@ -39,7 +39,7 @@ export default function About() {
               border: '1px solid var(--border)',
             }}>
               <img
-                src="/images/me/jaydholu-ai-main.png"
+                src="/images/me/jaydholu.png"
                 alt="Jay Dholu"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }}
                 onError={e => { e.target.style.display = 'none' }}
@@ -142,5 +142,5 @@ export default function About() {
         }
       `}</style>
     </section>
-  )
+  );
 }

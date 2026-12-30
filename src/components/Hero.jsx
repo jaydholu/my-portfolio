@@ -5,101 +5,101 @@ const GithubIcon = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="c
 const LinkedinIcon = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
 const TwitterIcon = () => <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
 
-const words = ['intelligent', 'scalable', 'purposeful']
+const words = ['intelligent', 'scalable', 'purposeful'];
 
 function TypedWord() {
-  const [idx, setIdx]   = useState(0)
-  const [text, setText] = useState('')
-  const [del,  setDel]  = useState(false)
-  const [wait, setWait] = useState(false)
+  const [idx, setIdx]   = useState(0);
+  const [text, setText] = useState('');
+  const [del,  setDel]  = useState(false);
+  const [wait, setWait] = useState(false);
 
   useEffect(() => {
     const target = words[idx]
     if (wait) {
-      const t = setTimeout(() => setWait(false), 1200)
-      return () => clearTimeout(t)
+      const t = setTimeout(() => setWait(false), 1200);
+      return () => clearTimeout(t);
     }
     if (!del && text === target) {
-      const t = setTimeout(() => setDel(true), 2000)
-      return () => clearTimeout(t)
+      const t = setTimeout(() => setDel(true), 2000);
+      return () => clearTimeout(t);
     }
     if (del && text === '') {
-      setDel(false)
-      setIdx(i => (i + 1) % words.length)
-      setWait(true)
-      return
+      setDel(false);
+      setIdx(i => (i + 1) % words.length);
+      setWait(true);
+      return;
     }
-    const speed = del ? 40 : 80
+    const speed = del ? 40 : 80;
     const t = setTimeout(() => {
       setText(del ? text.slice(0, -1) : target.slice(0, text.length + 1))
-    }, speed)
-    return () => clearTimeout(t)
-  }, [text, del, idx, wait])
+    }, speed);
+    return () => clearTimeout(t);
+  }, [text, del, idx, wait]);
 
   return (
     <span style={{ color: 'var(--text-primary)', fontStyle: 'italic' }}>
       {text}
       <span style={{ animation: 'blink 1s steps(1) infinite', fontStyle: 'normal', fontWeight: 300 }}>|</span>
     </span>
-  )
+  );
 }
 
 /* Animated abstract element */
 function AbstractElement() {
-  const canvasRef = useRef(null)
+  const canvasRef = useRef(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    let animId
-    let t = 0
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let animId;
+    let t = 0;
 
     const resize = () => {
-      canvas.width  = canvas.offsetWidth  * window.devicePixelRatio
-      canvas.height = canvas.offsetHeight * window.devicePixelRatio
-      ctx.scale(window.devicePixelRatio, window.devicePixelRatio)
-    }
-    resize()
-    window.addEventListener('resize', resize)
+      canvas.width  = canvas.offsetWidth  * window.devicePixelRatio;
+      canvas.height = canvas.offsetHeight * window.devicePixelRatio;
+      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    };
+    resize();
+    window.addEventListener('resize', resize);
 
-    const isDark = () => document.documentElement.classList.contains('dark')
+    const isDark = () => document.documentElement.classList.contains('dark');
 
     const draw = () => {
-      const w = canvas.offsetWidth
-      const h = canvas.offsetHeight
-      ctx.clearRect(0, 0, w, h)
+      const w = canvas.offsetWidth;
+      const h = canvas.offsetHeight;
+      ctx.clearRect(0, 0, w, h);
 
-      const dark  = isDark()
-      const color = dark ? '245,245,245' : '30,30,30'
+      const dark  = isDark();
+      const color = dark ? '245,245,245' : '30,30,30';
 
-      t += 0.008
+      t += 0.008;
 
       /* Outer slow-rotating ring */
-      ctx.save()
-      ctx.translate(w / 2, h / 2)
-      ctx.rotate(t * 0.4)
-      ctx.beginPath()
-      ctx.arc(0, 0, Math.min(w, h) * 0.38, 0, Math.PI * 2)
-      ctx.strokeStyle = `rgba(${color},${dark ? 0.08 : 0.18})`
-      ctx.lineWidth = 1
-      ctx.setLineDash([4, 14])
-      ctx.stroke()
-      ctx.setLineDash([])
-      ctx.restore()
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate(t * 0.4);
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.min(w, h) * 0.38, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(${color},${dark ? 0.08 : 0.18})`;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 14]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
 
       /* Inner counter-rotating ring */
-      ctx.save()
-      ctx.translate(w / 2, h / 2)
-      ctx.rotate(-t * 0.6)
-      ctx.beginPath()
-      ctx.arc(0, 0, Math.min(w, h) * 0.26, 0, Math.PI * 2)
-      ctx.strokeStyle = `rgba(${color},${dark ? 0.12 : 0.25})`
-      ctx.lineWidth = 1
-      ctx.setLineDash([2, 8])
-      ctx.stroke()
-      ctx.setLineDash([])
-      ctx.restore()
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate(-t * 0.6);
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.min(w, h) * 0.26, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(${color},${dark ? 0.12 : 0.25})`;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 8]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
 
       /* Floating orbs */
       const orbs = [
@@ -110,54 +110,54 @@ function AbstractElement() {
         { r: 0.38, ang: t * 0.4  + Math.PI * 1.33, size: 3, opacity: 0.3 },
         { r: 0.26, ang: -t * 0.6, size: 4,  opacity: 0.4 },
         { r: 0.26, ang: -t * 0.6 + Math.PI, size: 4, opacity: 0.4 },
-      ]
+      ];
       orbs.forEach(o => {
-        const cx = w / 2 + Math.cos(o.ang) * Math.min(w, h) * o.r
-        const cy = h / 2 + Math.sin(o.ang) * Math.min(w, h) * o.r
-        ctx.beginPath()
-        ctx.arc(cx, cy, o.size, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(${color},${dark ? o.opacity : Math.min(o.opacity * 2.5, 0.9)})`
-        ctx.fill()
-      })
+        const cx = w / 2 + Math.cos(o.ang) * Math.min(w, h) * o.r;
+        const cy = h / 2 + Math.sin(o.ang) * Math.min(w, h) * o.r;
+        ctx.beginPath();
+        ctx.arc(cx, cy, o.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${color},${dark ? o.opacity : Math.min(o.opacity * 2.5, 0.9)})`;
+        ctx.fill();
+      });
 
       /* Center core with pulse */
-      const pulse = 0.85 + Math.sin(t * 2) * 0.15
-      const coreR = Math.min(w, h) * 0.10 * pulse
-      const grad = ctx.createRadialGradient(w/2, h/2, 0, w/2, h/2, coreR)
-      grad.addColorStop(0, `rgba(${color},${dark ? 0.18 : 0.35})`)
-      grad.addColorStop(1, `rgba(${color},0)`)
-      ctx.beginPath()
-      ctx.arc(w / 2, h / 2, coreR, 0, Math.PI * 2)
-      ctx.fillStyle = grad
-      ctx.fill()
+      const pulse = 0.85 + Math.sin(t * 2) * 0.15;
+      const coreR = Math.min(w, h) * 0.10 * pulse;
+      const grad = ctx.createRadialGradient(w/2, h/2, 0, w/2, h/2, coreR);
+      grad.addColorStop(0, `rgba(${color},${dark ? 0.18 : 0.35})`);
+      grad.addColorStop(1, `rgba(${color},0)`);
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, coreR, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
 
       /* Center dot */
-      ctx.beginPath()
-      ctx.arc(w / 2, h / 2, 3.5, 0, Math.PI * 2)
-      ctx.fillStyle = `rgba(${color},${dark ? 0.6 : 0.85})`
-      ctx.fill()
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${color},${dark ? 0.6 : 0.85})`;
+      ctx.fill();
 
       /* Connecting lines from center to orbs on outer ring */
       orbs.slice(0, 2).forEach(o => {
-        const cx = w / 2 + Math.cos(o.ang) * Math.min(w, h) * o.r
-        const cy = h / 2 + Math.sin(o.ang) * Math.min(w, h) * o.r
-        ctx.beginPath()
-        ctx.moveTo(w / 2, h / 2)
-        ctx.lineTo(cx, cy)
-        ctx.strokeStyle = `rgba(${color},${dark ? 0.06 : 0.15})`
-        ctx.lineWidth = 1
-        ctx.stroke()
-      })
+        const cx = w / 2 + Math.cos(o.ang) * Math.min(w, h) * o.r;
+        const cy = h / 2 + Math.sin(o.ang) * Math.min(w, h) * o.r;
+        ctx.beginPath();
+        ctx.moveTo(w / 2, h / 2);
+        ctx.lineTo(cx, cy);
+        ctx.strokeStyle = `rgba(${color},${dark ? 0.06 : 0.15})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
 
-      animId = requestAnimationFrame(draw)
-    }
+      animId = requestAnimationFrame(draw);
+    };
 
-    draw()
+    draw();
     return () => {
-      cancelAnimationFrame(animId)
-      window.removeEventListener('resize', resize)
-    }
-  }, [])
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
 
   return (
     <canvas
@@ -165,18 +165,18 @@ function AbstractElement() {
       style={{ width: '100%', height: '100%', display: 'block' }}
       aria-hidden="true"
     />
-  )
+  );
 }
 
 export default function Hero() {
-  const [visible, setVisible] = useState(false)
-  useEffect(() => { const t = setTimeout(() => setVisible(true), 100); return () => clearTimeout(t) }, [])
+  const [visible, setVisible] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setVisible(true), 100); return () => clearTimeout(t) }, []);
 
   const anim = (delay = 0) => ({
     opacity:   visible ? 1 : 0,
     transform: visible ? 'translateY(0)' : 'translateY(28px)',
     transition: `opacity 0.7s ease ${delay}s, transform 0.7s ease ${delay}s`,
-  })
+  });
 
   return (
     <section
@@ -391,5 +391,5 @@ export default function Hero() {
         }
       `}</style>
     </section>
-  )
+  );
 }

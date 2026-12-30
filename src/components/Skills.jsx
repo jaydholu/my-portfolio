@@ -1,17 +1,17 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
-import { useInView } from '../hooks/useInView'
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { useInView } from '../hooks/useInView';
 
 const LEVEL_COLOR = {
   Intermediate: { bg: 'var(--surface-2)', text: 'var(--text-secondary)' },
   Beginner:     { bg: 'var(--surface-2)', text: 'var(--text-muted)' },
   Advanced:     { bg: 'var(--surface-2)', text: 'var(--text-primary)' },
-}
+};
 
 function SkillCard({ skill, index, inView }) {
-  const [hovered, setHovered] = useState(false)
-  const lc = LEVEL_COLOR[skill.level] || LEVEL_COLOR.Beginner
+  const [hovered, setHovered] = useState(false);
+  const lc = LEVEL_COLOR[skill.level] || LEVEL_COLOR.Beginner;
 
   return (
     <div
@@ -73,18 +73,18 @@ function SkillCard({ skill, index, inView }) {
         {skill.description}
       </p>
     </div>
-  )
+  );
 }
 
 export default function Skills() {
-  const [skills, setSkills] = useState([])
-  const [ref, inView] = useInView()
+  const [skills, setSkills] = useState([]);
+  const [ref, inView] = useInView();
 
   useEffect(() => {
-    fetch('/data/skills.json').then(r => r.json()).then(setSkills).catch(() => {})
-  }, [])
+    fetch('/data/skills.json').then(r => r.json()).then(setSkills).catch(() => {});
+  }, []);
 
-  const preview = skills.slice(0, 8)
+  const preview = skills.slice(0, 8);
 
   return (
     <section id="skills" style={{ padding: '120px 0', borderTop: '1px solid var(--border)' }}>
@@ -137,5 +137,5 @@ export default function Skills() {
         </div>
       </div>
     </section>
-  )
+  );
 }

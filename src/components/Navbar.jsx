@@ -1,66 +1,67 @@
-import { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import { Sun, Moon, Menu, X } from 'lucide-react'
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Sun, Moon, Menu, X } from 'lucide-react';
 
 const links = [
   { label: 'About',         href: '/#about',         type: 'scroll' },
+  { label: 'Experience',    href: '/experience',     type: 'page' },
   { label: 'Skills',        href: '/skills',         type: 'page' },
   { label: 'Projects',      href: '/projects',       type: 'page' },
   { label: 'Certificates',  href: '/certificates',   type: 'page' },
   { label: 'Contact',       href: '/#contact',       type: 'scroll' },
-]
+];
 
 export default function Navbar({ isDark, toggle }) {
-  const [scrolled,    setScrolled]    = useState(false)
-  const [menuOpen,    setMenuOpen]    = useState(false)
-  const [activeHash,  setActiveHash]  = useState('')
-  const location = useLocation()
+  const [scrolled,    setScrolled]    = useState(false);
+  const [menuOpen,    setMenuOpen]    = useState(false);
+  const [activeHash,  setActiveHash]  = useState('');
+  const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   /* close menu on route change */
-  useEffect(() => { setMenuOpen(false) }, [location])
+  useEffect(() => { setMenuOpen(false) }, [location]);
 
   /* track active section */
   useEffect(() => {
-    const sections = ['about','skills','projects','certificates','contact']
+    const sections = ['about','skills','projects','certificates','contact'];
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) setActiveHash('#' + e.target.id) })
-    }, { threshold: 0.35 })
+      entries.forEach(e => { if (e.isIntersecting) setActiveHash('#' + e.target.id) });
+    }, { threshold: 0.35 });
     sections.forEach(id => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
     })
-    return () => observer.disconnect()
-  }, [location.pathname])
+    return () => observer.disconnect();
+  }, [location.pathname]);
 
   const handleNavClick = (e, l) => {
     if (l.type === 'page') {
       // Let React Router handle it via the Link component
-      setMenuOpen(false)
-      return
+      setMenuOpen(false);
+      return;
     }
     // scroll type
-    e.preventDefault()
-    const id = l.href.replace('/#', '')
+    e.preventDefault();
+    const id = l.href.replace('/#', '');
     if (location.pathname !== '/') {
       // Navigate to home first, then scroll after a short delay
-      window.location.href = l.href
-      return
+      window.location.href = l.href;
+      return;
     }
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-    setMenuOpen(false)
-  }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    setMenuOpen(false);
+  };
 
   const isActive = (l) => {
-    if (l.type === 'page') return location.pathname === l.href
-    const hash = l.href.replace('/', '')
-    return activeHash === hash
-  }
+    if (l.type === 'page') return location.pathname === l.href;
+    const hash = l.href.replace('/', '');
+    return activeHash === hash;
+  };
 
   return (
     <>
@@ -161,5 +162,5 @@ export default function Navbar({ isDark, toggle }) {
         }
       `}</style>
     </>
-  )
+  );
 }

@@ -9,24 +9,24 @@ const socials = [
   { href: 'mailto:jaydholu074@gmail.com',       icon: Mail,         label: 'jaydholu074@gmail.com' },
   { href: 'https://linkedin.com/in/jaydholu',   icon: LinkedinIcon, label: 'linkedin.com/in/jaydholu' },
   { href: 'https://github.com/jaydholu',        icon: GithubIcon,   label: 'github.com/jaydholu' },
-]
+];
 
 export default function Contact() {
-  const [ref, inView] = useInView()
-  const [form,    setForm]    = useState({ name: '', email: '', subject: '', message: '' })
-  const [status,  setStatus]  = useState(null) // 'sending' | 'success' | 'error'
+  const [ref, inView] = useInView();
+  const [form,    setForm]    = useState({ name: '', email: '', subject: '', message: '' });
+  const [status,  setStatus]  = useState(null);  // 'sending' | 'success' | 'error'
 
   const anim = (delay = 0) => ({
     opacity: inView ? 1 : 0,
     transform: inView ? 'translateY(0)' : 'translateY(28px)',
     transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
-  })
+  });
 
-  const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
+  const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }));
 
   const handleSubmit = async e => {
-    e.preventDefault()
-    setStatus('sending')
+    e.preventDefault();
+    setStatus('sending');
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -37,18 +37,18 @@ export default function Contact() {
           subject: 'New Contact Form Submission from Portfolio',
           ...form,
         }),
-      })
-      const data = await res.json()
+      });
+      const data = await res.json();
       if (data.success) {
-        setStatus('success')
-        setForm({ name: '', email: '', subject: '', message: '' })
-        setTimeout(() => setStatus(null), 5000)
-      } else throw new Error()
+        setStatus('success');
+        setForm({ name: '', email: '', subject: '', message: '' });
+        setTimeout(() => setStatus(null), 5000);
+      } else throw new Error();
     } catch {
-      setStatus('error')
-      setTimeout(() => setStatus(null), 5000)
+      setStatus('error');
+      setTimeout(() => setStatus(null), 5000);
     }
-  }
+  };
 
   const inputStyle = {
     width: '100%',
@@ -62,7 +62,7 @@ export default function Contact() {
     outline: 'none',
     transition: 'border-color 0.2s, box-shadow 0.2s',
     boxSizing: 'border-box',
-  }
+  };
 
   return (
     <section id="contact" style={{ padding: '120px 0', borderTop: '1px solid var(--border)' }}>
@@ -206,5 +206,5 @@ export default function Contact() {
         }
       `}</style>
     </section>
-  )
+  );
 }

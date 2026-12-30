@@ -73,7 +73,7 @@
     "name": "C# .NET",
     "icon": "code",
     "description": "Building robust backend systems and console applications using C# and the .NET ecosystem.",
-    "level": "Beginner",
+    "level": "Intermediate",
     "category": "Backend & Web API"
   },
   {
@@ -101,7 +101,7 @@
     "name": "React.js",
     "icon": "aperture",
     "description": "Building scalable UI components and SPAs with hooks and modern React patterns.",
-    "level": "Beginner",
+    "level": "Intermediate",
     "category": "Frontend"
   },
   {
@@ -122,7 +122,7 @@
     "name": "PostgreSQL",
     "icon": "database",
     "description": "Working with PostgreSQL for structured, relational data in production-grade applications.",
-    "level": "Beginner",
+    "level": "Intermediate",
     "category": "Database"
   },
   {
@@ -150,14 +150,14 @@
     "name": "Java",
     "icon": "coffee",
     "description": "Simple projects and console applications using Java.",
-    "level": "Beginner",
+    "level": "Intermediate",
     "category": "Programming Languages"
   },
   {
     "name": "Git & GitHub",
     "icon": "github",
     "description": "Managing version control, collaboration, and CI/CD workflows with confidence.",
-    "level": "Beginner",
+    "level": "Intermediate",
     "category": "Tools"
   }
 ]

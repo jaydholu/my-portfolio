@@ -14,7 +14,7 @@
   --accent:         #0a0a0a;
   --accent-inv:     #ffffff;
   --font-display:   'Fraunces', Georgia, serif;
-  --font-body:      'Space Grotesk', system-ui, sans-serif;
+  --font-body:      'Sora', system-ui, sans-serif;
   --radius-sm:      6px;
   --radius-md:      12px;
   --radius-lg:      16px;
@@ -274,7 +274,7 @@ p, span, a, li, label, input, textarea, button {
 
 /* ── Section label ── */
 .section-label {
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;

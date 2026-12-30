@@ -1,10 +1,10 @@
-# Jay Dholu — Portfolio v2
+# Jay Dholu — Portfolio
 
 A modern, minimal developer portfolio built with **React + Vite + Tailwind CSS**, featuring a dual-mode design system — **Minimal Light** in light mode and **Dark Monochrome** in dark mode, inspired by [Resend.com](https://resend.com).
 
 ---
 
-## ✨ Features
+## Features
 
 - **Dual-mode design** — Distinct aesthetic per theme. Dot grid background in light, noise texture in dark.
 - **Fraunces + Space Grotesk** typography — Rare, editorial font pairing.
@@ -36,7 +36,7 @@ A modern, minimal developer portfolio built with **React + Vite + Tailwind CSS**
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 src/
@@ -64,7 +64,7 @@ src/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - Node.js 18+
@@ -100,7 +100,7 @@ npm run preview
 
 ---
 
-## 🎨 Design System
+## Design System
 
 ### Color Tokens
 
@@ -128,7 +128,7 @@ npm run preview
 
 ---
 
-## 📦 Data Files
+## Data Files
 
 All portfolio content lives in `public/data/` as JSON — no backend needed.
 
@@ -148,20 +148,20 @@ To add a new project, simply append an object to `projects.json` — no code cha
 
 ---
 
-## 📬 Contact Form Setup
+## Contact Form Setup
 
 The contact form uses [Web3Forms](https://web3forms.com). The access key is already configured. To use your own:
 
 1. Go to [web3forms.com](https://web3forms.com) and get a free access key
 2. In `src/components/Contact.jsx`, replace:
 ```js
-access_key: '2e269e46-16d3-469f-8177-bffd25a34e6a',
+access_key: 'GENERATED-ACCESS-KEY',
 ```
 with your own key.
 
 ---
 
-## 🌐 Deployment
+## Deployment
 
 ### Vercel (recommended)
 
@@ -187,10 +187,10 @@ Then push to GitHub and enable Pages from the `dist` branch.
 
 ---
 
-## 📄 License
+## License
 
 MIT © [Jay Dholu](https://jaydholu.in)
 
 ---
 
-> Built with ☕ and a love for clean, purposeful design.
+> Built with love for clean, purposeful design.

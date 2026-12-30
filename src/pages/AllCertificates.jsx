@@ -1,21 +1,21 @@
-import { useState, useEffect } from 'react'
-import { Award, Calendar, ExternalLink, Star, Search } from 'lucide-react'
-import Footer from '../components/Footer'
+import { useState, useEffect } from 'react';
+import { Award, Calendar, ExternalLink, Star, Search } from 'lucide-react';
+import Footer from '../components/Footer';
 
 export default function AllCertificates() {
-  const [certs,   setCerts]   = useState([])
-  const [query,   setQuery]   = useState('')
-  const [hovered, setHovered] = useState(null)
+  const [certs,   setCerts]   = useState([]);
+  const [query,   setQuery]   = useState('');
+  const [hovered, setHovered] = useState(null);
 
   useEffect(() => {
-    fetch('/data/certificates.json').then(r => r.json()).then(setCerts).catch(() => {})
-  }, [])
+    fetch('/data/certificates.json').then(r => r.json()).then(setCerts).catch(() => {});
+  }, []);
 
   const filtered = certs.filter(c =>
     c.name.toLowerCase().includes(query.toLowerCase()) ||
     c.issuer.toLowerCase().includes(query.toLowerCase()) ||
     c.tags.some(t => t.toLowerCase().includes(query.toLowerCase()))
-  )
+  );
 
   return (
     <>
@@ -121,5 +121,5 @@ export default function AllCertificates() {
         @media (max-width: 580px) { .certs-page-grid { grid-template-columns: 1fr !important; } }
       `}</style>
     </>
-  )
+  );
 }

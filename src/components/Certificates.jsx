@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { Award, Calendar, ExternalLink, Star, ArrowRight } from 'lucide-react'
-import { useInView } from '../hooks/useInView'
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { Award, Calendar, ExternalLink, Star, ArrowRight } from 'lucide-react';
+import { useInView } from '../hooks/useInView';
 
 function CertCard({ cert, index, inView }) {
-  const [hovered, setHovered] = useState(false)
+  const [hovered, setHovered] = useState(false);
 
   return (
     <div
@@ -105,18 +105,18 @@ function CertCard({ cert, index, inView }) {
         )}
       </div>
     </div>
-  )
+  );
 }
 
 export default function Certificates() {
-  const [certs, setCerts] = useState([])
-  const [ref, inView] = useInView()
+  const [certs, setCerts] = useState([]);
+  const [ref, inView] = useInView();
 
   useEffect(() => {
-    fetch('/data/certificates.json').then(r => r.json()).then(setCerts).catch(() => {})
-  }, [])
+    fetch('/data/certificates.json').then(r => r.json()).then(setCerts).catch(() => {});
+  }, []);
 
-  const preview = certs.slice(0, 3)
+  const preview = certs.slice(0, 3);
 
   return (
     <section id="certificates" style={{ padding: '120px 0', borderTop: '1px solid var(--border)' }}>
@@ -132,7 +132,7 @@ export default function Certificates() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20, width: '100%' }}>
               <span className="section-label">Certificates</span>
-              <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
+              <div className="divider" style={{ flex: 1 }} />
             </div>
             <h2 style={{
               fontFamily: 'var(--font-display)',
@@ -173,5 +173,5 @@ export default function Certificates() {
         @media (max-width: 580px) { .certs-grid { grid-template-columns: 1fr !important; } }
       `}</style>
     </section>
-  )
+  );
 }
